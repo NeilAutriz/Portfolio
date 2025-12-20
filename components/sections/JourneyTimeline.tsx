@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import React from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiCalendar, FiBriefcase, FiAward, FiArrowUpRight, FiUser, FiX, FiChevronRight, 
@@ -25,81 +24,95 @@ interface TimelineItem {
 
 const timelineData: TimelineItem[] = [
   {
-    id: 'pngIntern',
-    year: '2025-05 - Present',
-    title: 'Software Engineer Intern',
-    subtitle: 'P&G',
-    location: 'BGC, Taguig, Philippines',
-    logo: '/images/companyLogo/pg_logo.webp',
-    description: 'Currently serving as a Software Engineering Intern at Procter & Gamble\'s Global Business Center, contributing to enterprise-level applications and digital transformation initiatives for one of the world\'s leading consumer goods companies.',
+    id: 'tenxDev',
+    year: '2025-08 - Present',
+    title: 'Software Engineer',
+    subtitle: 'Ten X Development',
+    location: 'Remote',
+    logo: '/images/companyLogo/txdlogo.png',
+    description: 'At TenX, I joined as an IT Intern, where I focused on creating full-stack application projects that supported internal operations by applying prompt engineering and leveraging optimized AI-driven results. My role combined technical problem-solving with innovative application development to enhance internal business processes.',
     achievements: [
-      'Developing and maintaining key components of the company\'s global digital ecosystem',
-      'Collaborating with international cross-functional teams to enhance digital solutions',
-      'Implementing modern development practices in an enterprise setting using Azure DevOps',
-      'Contributing to critical IT systems supporting P&G\'s global supply chain operations',
-      'Participating in digital transformation projects that improve operational efficiency'
+      'Designed and developed internal full-stack applications tailored to company needs, ensuring functionality, scalability, and user-centric design',
+      'Leveraged prompt engineering to optimize AI-assisted workflows, generating efficient and reliable outputs that streamlined development tasks',
+      'Utilized modern full-stack technologies to build production-ready solutions aligned with organizational goals and internal standards',
+      'Collaborated with IT teams and other departments to deliver solutions that improved internal efficiency and addressed practical operational challenges'
     ],
-    technologies: ['Enterprise Software', 'Full-stack Development', 'Cloud Infrastructure', 'Agile Methodology', 'Azure', 'React', '.NET Core', 'SQL Server', 'Power Platform'],
+    technologies: ['Full-Stack Development', 'Prompt Engineering', 'AI Integration', 'React', 'Node.js', 'Python', 'Cloud Services'],
     icon: FiCpu,
+    type: 'work',
+    color: 'cyan'
+  },
+  {
+    id: 'pngIntern',
+    year: '2025-06 - 2025-09',
+    title: 'Software Engineer Intern',
+    subtitle: 'Procter & Gamble',
+    location: 'Philippines · Hybrid',
+    logo: '/images/companyLogo/pg_logo.webp',
+    description: 'At Procter & Gamble (P&G), I joined as a Software Engineer Intern under Beauty IT, where I contributed to enterprise-level development projects that combined technical innovation with business impact. My primary responsibility was designing and implementing a loyalty microservice for the SK-II brand, leveraging the MERN Stack to deliver a scalable, reliable, and future-proof solution.',
+    achievements: [
+      'Designed and developed a loyalty microservice for SK-II, ensuring scalability, maintainability, and seamless integration with existing systems',
+      'Utilized the MERN Stack (MongoDB, ExpressJS, ReactJS, NodeJS) to build production-ready solutions in line with enterprise development standards',
+      'Collaborated with cross-functional teams within Beauty IT, gaining exposure to large-scale system architecture and agile workflows',
+      'Honored to present my work alongside Sunil Singh, VP of Information Technology, an experience that sharpened both my technical and professional growth'
+    ],
+    technologies: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'MERN Stack', 'Microservices', 'Enterprise Software', 'Agile'],
+    icon: FiDatabase,
     type: 'work',
     color: 'blue'
   },
   {
     id: 'ethosbytes',
-    year: '2024-06 - 2024-12',
-    title: 'Software Engineer Intern',
-    subtitle: 'Ethos Bytes Pty Ltd',
-    location: 'Sydney, Australia',
+    year: '2025-01 - 2025-06',
+    title: 'Software Developer Intern',
+    subtitle: 'Ethos Bytes',
+    location: 'New South Wales, Australia',
     logo: '/images/companyLogo/ethos_bytes_logo.png',
-    description: 'Worked as a Software Engineering Intern at Ethos Bytes, an innovative Australian tech company, contributing to the development of scalable web applications and participating in international tech projects focused on sustainable technology solutions.',
+    description: 'At Ethos Bytes, I\'ve had the opportunity to work across a range of web-based and backend-focused projects contributing to scalable, secure, and user-centered applications. As a full-stack developer, I navigate both frontend and backend responsibilities while collaborating closely with cross-functional teams.',
     achievements: [
-      'Contributed to the development of client-facing web applications for sustainability tracking',
-      'Implemented responsive and accessible user interfaces following WCAG guidelines',
-      'Developed and integrated RESTful APIs for data analytics features',
-      'Participated in agile development processes with international teams across time zones',
-      'Optimized application performance resulting in 30% improved load times'
+      'Led and contributed to full-cycle development of web applications using React.js for the frontend and Python-based frameworks such as Django, Flask, and FastAPI on the backend',
+      'Designed and implemented RESTful APIs, integrated third-party services, and ensured backend performance, security, and scalability supporting real-time business use cases',
+      'Collaborated in agile teams to build and maintain enterprise-grade systems, contributing to code reviews, architectural decisions, and continuous deployment pipelines (CI/CD)'
     ],
-    technologies: ['JavaScript', 'React', 'TypeScript', 'AWS', 'CI/CD', 'Git', 'Responsive Design', 'Node.js', 'GraphQL', 'Docker'],
-    icon: FiDatabase,
+    technologies: ['React.js', 'Python', 'Django', 'Flask', 'FastAPI', 'RESTful APIs', 'CI/CD', 'Agile', 'Git'],
+    icon: FiServer,
     type: 'work',
     color: 'green'
   },
   {
     id: 'befiedFullstack',
-    year: '2023-10 - 2024-01',
+    year: '2024-01 - 2025-01',
     title: 'Full-stack Developer',
-    subtitle: 'BeFied',
+    subtitle: 'BEfied',
     location: 'Singapore, Singapore',
     logo: '/images/companyLogo/befied_logo.jpg',
-    description: 'Promoted to Full-stack Developer role after demonstrating proficiency in both frontend and backend development. Expanded responsibilities to include API design, database management, and system architecture for the company\'s fitness technology platform.',
+    description: 'At BeFied, I serve in a cross-functional capacity that blends software engineering, system architecture, and project leadership. As a Full-Stack Developer, I am responsible for driving the development of scalable digital solutions while ensuring effective team collaboration and delivery.',
     achievements: [
-      'Successfully transitioned from frontend-focused to full-stack development in an agile environment',
-      'Implemented real-time fitness tracking features using WebSockets and Node.js',
-      'Designed and optimized MongoDB schema for improved data retrieval performance',
-      'Integrated payment gateways and subscription management systems',
-      'Reduced API response times by 40% through query optimization and caching strategies'
+      'Lead and manage multiple software projects from conception to deployment, overseeing timelines, technical design, task delegation, and coordination across the development team',
+      'Design and implement full-stack applications using modern technologies such as React.js (frontend), Node.js and Express (backend), and Python for supporting backend services and data processing tasks',
+      'Architect system components and API integrations that are scalable, secure, and maintainable tailored to business requirements and user needs',
+      'Foster agile collaboration across teams, ensuring smooth communication between developers, product managers, and stakeholders throughout the development lifecycle'
     ],
-    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'RESTful APIs', 'Redux', 'Tailwind CSS', 'Socket.io', 'AWS', 'Jest'],
+    technologies: ['React.js', 'Node.js', 'Express', 'Python', 'MongoDB', 'RESTful APIs', 'System Architecture', 'Project Management', 'Agile'],
     icon: FiLayers,
     type: 'work',
     color: 'purple'
   },
   {
     id: 'befiedFrontend',
-    year: '2023-07 - 2023-10',
-    title: 'Frontend Web Developer',
-    subtitle: 'BeFied',
-    location: 'Singapore, Singapore',
+    year: '2023-06 - 2024-01',
+    title: 'Frontend Developer',
+    subtitle: 'BEfied',
+    location: 'Singapore, Singapore · Remote',
     logo: '/images/companyLogo/befied_logo.jpg',
-    description: 'Started as a Frontend Web Developer at BeFied, a Singapore-based fitness technology startup, focusing on creating responsive and user-friendly interfaces for the company\'s fitness tracking web platform and mobile applications.',
+    description: 'At BeFied, I began as a Frontend Developer, where I contributed to building responsive, performant Single Page Applications (SPAs). Over time, I transitioned into a Full-Stack Developer role, taking on broader responsibilities that span project management, software architecture, and end-to-end development.',
     achievements: [
-      'Developed and maintained frontend components using React and TypeScript for fitness tracking dashboards',
-      'Implemented responsive design principles ensuring seamless experience across devices',
-      'Built interactive data visualization components for workout and nutrition analytics',
-      'Collaborated with designers to translate UI/UX wireframes into functional code',
-      'Improved client-side performance by implementing code splitting and lazy loading'
+      'Developed and maintained feature-rich SPAs with a strong emphasis on usability, performance, and scalability',
+      'Built modular, reusable UI components using ReactJS, implemented dynamic functionality with JavaScript (ES6+), and ensured responsive design using HTML5, CSS3/SCSS',
+      'Integrated frontend with backend services using JSON for seamless data exchange and Node.js for server-side operations',
+      'Focused on accessibility, cross-browser compatibility, and user-centric design principles'
     ],
-    technologies: ['React', 'TypeScript', 'CSS3', 'HTML5', 'UI/UX', 'Responsive Design', 'Mobile-First Approach', 'Chart.js', 'Styled Components', 'Webpack'],
+    technologies: ['React.js', 'JavaScript', 'ES6+', 'HTML5', 'CSS3', 'SCSS', 'JSON', 'Node.js', 'Responsive Design'],
     icon: FiCode,
     type: 'work',
     color: 'amber'
@@ -126,14 +139,16 @@ const TypeIcon = ({ type }: TypeIconProps) => {
   // Get color based on the item's ID
   const getIconColor = () => {
     switch (item.id) {
+      case 'tenxDev':
+        return '#22d3ee'; // Cyan for TenX
       case 'pngIntern':
         return '#60a5fa'; // Blue for P&G - match center node
+      case 'ethosbytes':
+        return '#34d399'; // Green for Ethos Bytes - match center node
       case 'befiedFullstack':
         return '#c084fc'; // Purple for BeFied Fullstack - match center node
       case 'befiedFrontend':
         return '#fbbf24'; // Amber for BeFied Frontend - match center node
-      case 'ethosbytes':
-        return '#34d399'; // Green for Ethos Bytes - match center node
       default:
         return '#ffffff';
     }
@@ -142,7 +157,9 @@ const TypeIcon = ({ type }: TypeIconProps) => {
   // Use the same background style as the center node
   const iconStyle = {
     background: `radial-gradient(circle at center, ${
+      item.id === 'tenxDev' ? 'rgba(34, 211, 238, 0.3)' :
       item.id === 'pngIntern' ? 'rgba(59, 130, 246, 0.3)' : 
+      item.id === 'ethosbytes' ? 'rgba(16, 185, 129, 0.3)' :
       item.id === 'befiedFullstack' ? 'rgba(139, 92, 246, 0.3)' :
       item.id === 'befiedFrontend' ? 'rgba(251, 191, 36, 0.3)' :
       'rgba(16, 185, 129, 0.3)'
@@ -224,17 +241,20 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
             <div className="absolute -top-3 right-5 bg-primary/90 text-white text-xs font-bold py-1 px-3 rounded-full shadow-md">
               {(() => {
                 // Hardcoded values for specific positions to ensure consistency
+                if (item.id === 'tenxDev') {
+                  return 'Aug 2025 - Present';
+                }
                 if (item.id === 'pngIntern') {
-                  return 'May 2025 - Present';
+                  return 'Jun 2025 - Sep 2025';
                 }
                 if (item.id === 'ethosbytes') {
-                  return 'Jun 2024 - Dec 2024';
+                  return 'Jan 2025 - Jun 2025';
                 }
                 if (item.id === 'befiedFullstack') {
-                  return 'Oct 2023 - Jan 2024';
+                  return 'Jan 2024 - Jan 2025';
                 }
                 if (item.id === 'befiedFrontend') {
-                  return 'Jul 2023 - Oct 2023';
+                  return 'Jun 2023 - Jan 2024';
                 }
                 
                 // Fallback to formatted date if needed
@@ -333,10 +353,11 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
                     }
                   } catch (e) {
                     // If parsing fails for any reason, return specific durations based on position
-                    if (item.id === 'pngIntern') return '4 mos+';
-                    if (item.id === 'ethosbytes') return '7 mos';
-                    if (item.id === 'befiedFullstack') return '4 mos';
-                    if (item.id === 'befiedFrontend') return '4 mos';
+                    if (item.id === 'tenxDev') return '5 mos+';
+                    if (item.id === 'pngIntern') return '4 mos';
+                    if (item.id === 'ethosbytes') return '6 mos';
+                    if (item.id === 'befiedFullstack') return '1 yr 1 mo';
+                    if (item.id === 'befiedFrontend') return '8 mos';
                     return '3 mos'; // Default fallback
                   }
                 };
@@ -382,10 +403,11 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
                   <span>
                     {(() => {
                       // Use hardcoded durations that match the badge duration
-                      if (item.id === 'pngIntern') return '4 mos+';
-                      if (item.id === 'ethosbytes') return '7 mos';
-                      if (item.id === 'befiedFullstack') return '4 mos';
-                      if (item.id === 'befiedFrontend') return '4 mos';
+                      if (item.id === 'tenxDev') return '5 mos+';
+                      if (item.id === 'pngIntern') return '4 mos';
+                      if (item.id === 'ethosbytes') return '6 mos';
+                      if (item.id === 'befiedFullstack') return '1 yr 1 mo';
+                      if (item.id === 'befiedFrontend') return '8 mos';
                       
                       if (!item.year.includes('-')) return '1 mo';
                       
@@ -394,10 +416,11 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
                       const endPart = parts[1].trim();
                       
                       // Calculate duration based on specific dates
-                      if (startPart === 'May 2025' && endPart === 'Present') return '4 mos+';
-                      if (startPart === 'Jun 2024' && endPart === 'Dec 2024') return '7 mos';
-                      if (startPart === 'Oct 2023' && endPart === 'Jan 2024') return '4 mos';
-                      if (startPart === 'Jul 2023' && endPart === 'Oct 2023') return '4 mos';
+                      if (startPart === 'Aug 2025' && endPart === 'Present') return '5 mos+';
+                      if (startPart === 'Jun 2025' && endPart === 'Sep 2025') return '4 mos';
+                      if (startPart === 'Jan 2025' && endPart === 'Jun 2025') return '6 mos';
+                      if (startPart === 'Jan 2024' && endPart === 'Jan 2025') return '1 yr 1 mo';
+                      if (startPart === 'Jun 2023' && endPart === 'Jan 2024') return '8 mos';
                       
                       return '3 mos'; // Default fallback
                     })()}
@@ -498,7 +521,9 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
           {/* Icon with job-specific styling - Using the actual icon from the item */}
           <div className={`w-9 h-9 rounded-full flex items-center justify-center z-10`} style={{
             background: `radial-gradient(circle at center, ${
+              item.id === 'tenxDev' ? 'rgba(34, 211, 238, 0.3)' :
               item.id === 'pngIntern' ? 'rgba(59, 130, 246, 0.3)' : 
+              item.id === 'ethosbytes' ? 'rgba(16, 185, 129, 0.3)' :
               item.id === 'befiedFullstack' ? 'rgba(139, 92, 246, 0.3)' :
               item.id === 'befiedFrontend' ? 'rgba(251, 191, 36, 0.3)' :
               'rgba(16, 185, 129, 0.3)'
@@ -507,7 +532,9 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
             {(() => {
               const IconComponent = item.icon;
               return <IconComponent className="w-6 h-6" style={{
-                color: item.id === 'pngIntern' ? '#60a5fa' : 
+                color: item.id === 'tenxDev' ? '#22d3ee' :
+                      item.id === 'pngIntern' ? '#60a5fa' : 
+                      item.id === 'ethosbytes' ? '#34d399' :
                       item.id === 'befiedFullstack' ? '#c084fc' :
                       item.id === 'befiedFrontend' ? '#fbbf24' :
                       '#34d399'
@@ -531,7 +558,9 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
           {(() => {
             const IconComponent = item.icon;
             return <IconComponent className="w-4 h-4" style={{
-              color: item.id === 'pngIntern' ? '#60a5fa' : 
+              color: item.id === 'tenxDev' ? '#22d3ee' :
+                    item.id === 'pngIntern' ? '#60a5fa' : 
+                    item.id === 'ethosbytes' ? '#34d399' :
                     item.id === 'befiedFullstack' ? '#c084fc' :
                     item.id === 'befiedFrontend' ? '#fbbf24' :
                     '#34d399'
@@ -586,17 +615,20 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
             <div className="absolute -top-3 left-5 bg-primary/90 text-white text-xs font-bold py-1 px-3 rounded-full shadow-md">
               {(() => {
                 // Hardcoded values for specific positions to ensure consistency
+                if (item.id === 'tenxDev') {
+                  return 'Aug 2025 - Present';
+                }
                 if (item.id === 'pngIntern') {
-                  return 'May 2025 - Present';
+                  return 'Jun 2025 - Sep 2025';
                 }
                 if (item.id === 'ethosbytes') {
-                  return 'Jun 2024 - Dec 2024';
+                  return 'Jan 2025 - Jun 2025';
                 }
                 if (item.id === 'befiedFullstack') {
-                  return 'Oct 2023 - Jan 2024';
+                  return 'Jan 2024 - Jan 2025';
                 }
                 if (item.id === 'befiedFrontend') {
-                  return 'Jul 2023 - Oct 2023';
+                  return 'Jun 2023 - Jan 2024';
                 }
                 
                 // Fallback to formatted date if needed
@@ -695,10 +727,11 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
                     }
                   } catch (e) {
                     // If parsing fails for any reason, return specific durations based on position
-                    if (item.id === 'pngIntern') return '4 mos+';
-                    if (item.id === 'ethosbytes') return '7 mos';
-                    if (item.id === 'befiedFullstack') return '4 mos';
-                    if (item.id === 'befiedFrontend') return '4 mos';
+                    if (item.id === 'tenxDev') return '5 mos+';
+                    if (item.id === 'pngIntern') return '4 mos';
+                    if (item.id === 'ethosbytes') return '6 mos';
+                    if (item.id === 'befiedFullstack') return '1 yr 1 mo';
+                    if (item.id === 'befiedFrontend') return '8 mos';
                     return '3 mos'; // Default fallback
                   }
                 };
@@ -744,10 +777,11 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
                   <span>
                     {(() => {
                       // Use hardcoded durations that match the badge duration
-                      if (item.id === 'pngIntern') return '4 mos+';
-                      if (item.id === 'ethosbytes') return '7 mos';
-                      if (item.id === 'befiedFullstack') return '4 mos';
-                      if (item.id === 'befiedFrontend') return '4 mos';
+                      if (item.id === 'tenxDev') return '5 mos+';
+                      if (item.id === 'pngIntern') return '4 mos';
+                      if (item.id === 'ethosbytes') return '6 mos';
+                      if (item.id === 'befiedFullstack') return '1 yr 1 mo';
+                      if (item.id === 'befiedFrontend') return '8 mos';
                       
                       if (!item.year.includes('-')) return '1 mo';
                       
@@ -756,10 +790,11 @@ const TimelineCard = ({ item, index, onClick }: TimelineCardProps) => {
                       const endPart = parts[1].trim();
                       
                       // Calculate duration based on specific dates
-                      if (startPart === 'May 2025' && endPart === 'Present') return '4 mos+';
-                      if (startPart === 'Jun 2024' && endPart === 'Dec 2024') return '7 mos';
-                      if (startPart === 'Oct 2023' && endPart === 'Jan 2024') return '4 mos';
-                      if (startPart === 'Jul 2023' && endPart === 'Oct 2023') return '4 mos';
+                      if (startPart === 'Aug 2025' && endPart === 'Present') return '5 mos+';
+                      if (startPart === 'Jun 2025' && endPart === 'Sep 2025') return '4 mos';
+                      if (startPart === 'Jan 2025' && endPart === 'Jun 2025') return '6 mos';
+                      if (startPart === 'Jan 2024' && endPart === 'Jan 2025') return '1 yr 1 mo';
+                      if (startPart === 'Jun 2023' && endPart === 'Jan 2024') return '8 mos';
                       
                       return '3 mos'; // Default fallback
                     })()}
@@ -823,12 +858,23 @@ const TimelineModal = ({ item, isOpen, onClose }: TimelineModalProps) => {
       }
     };
     
+    const handleEscKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleEscKey);
+      // Prevent body scrolling when modal is open
+      document.body.style.overflow = 'hidden';
     }
     
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscKey);
+      document.body.style.overflow = 'auto';
     };
   }, [isOpen, onClose]);
   
@@ -837,15 +883,29 @@ const TimelineModal = ({ item, isOpen, onClose }: TimelineModalProps) => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div 
+          className="fixed inset-0 flex items-center justify-center p-4"
+          style={{ 
+            zIndex: 99999,
+            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+            backdropFilter: 'blur(8px)',
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0
+          }}
+        >
           <motion.div
             ref={modalRef}
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="relative w-full max-w-3xl max-h-[80vh] overflow-y-auto m-4 p-8 rounded-2xl bg-gradient-to-br from-dark-100/95 to-dark-200/95 backdrop-blur-xl border border-white/10 shadow-2xl fade-in"
+            className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl bg-gradient-to-br from-dark-100/95 to-dark-200/95 backdrop-blur-xl border border-white/10 shadow-2xl"
+            style={{ margin: 'auto' }}
           >
+            <div className="p-8">
             {/* Close button */}
             <motion.button 
               onClick={onClose} 
@@ -859,7 +919,9 @@ const TimelineModal = ({ item, isOpen, onClose }: TimelineModalProps) => {
             <div className="flex items-center mb-6">
               <div className="flex items-center">
                 <div className={`p-3 rounded-full ${
+                  item.id === 'tenxDev' ? 'bg-cyan-500/20 text-cyan-400' :
                   item.id === 'pngIntern' ? 'bg-blue-500/20 text-blue-400' : 
+                  item.id === 'ethosbytes' ? 'bg-green-500/20 text-green-400' :
                   item.id === 'befiedFullstack' ? 'bg-purple-500/20 text-purple-400' :
                   item.id === 'befiedFrontend' ? 'bg-amber-500/20 text-amber-400' : 
                   'bg-green-500/20 text-green-400'
@@ -952,6 +1014,7 @@ const TimelineModal = ({ item, isOpen, onClose }: TimelineModalProps) => {
                 </div>
               </motion.div>
             )}
+            </div>
           </motion.div>
         </div>
       )}

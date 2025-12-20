@@ -91,33 +91,13 @@ export function scrollToElement(elementId: string) {
   }
   
   // Navbar height offset for proper positioning (70px is our navbar height)
-  const navbarOffset = -70;
+  const navbarHeight = 80;
   
-  // Get element position
-  const elementPosition = element.getBoundingClientRect().top + window.pageYOffset + navbarOffset;
+  // Get element position - subtract navbar height to position element below navbar
+  const elementPosition = element.getBoundingClientRect().top + window.scrollY - navbarHeight;
   
-  // IMMEDIATE SCROLL - Native scrolling first for instant response
-  window.scrollTo({ top: elementPosition, behavior: 'auto' });
-  
-  // Then try locomotive scroll for any smooth effects
-  if (typeof window !== 'undefined' && (window as any).locomotiveScroll) {
-    try {
-      (window as any).locomotiveScroll.scrollTo(element, {
-        offset: navbarOffset,
-        duration: 50, // Much faster animation
-        disableLerp: true, // Disable smoothing
-        callback: () => {
-          // Force a final position check
-          const finalPosition = element.getBoundingClientRect().top + window.pageYOffset + navbarOffset;
-          if (Math.abs(window.pageYOffset - finalPosition) > 50) {
-            window.scrollTo({ top: finalPosition, behavior: 'auto' });
-          }
-        }
-      });
-    } catch (error) {
-      console.error('Error using Locomotive Scroll:', error);
-    }
-  }
+  // IMMEDIATE SCROLL - Native scrolling for instant response
+  window.scrollTo({ top: Math.max(0, elementPosition), behavior: 'smooth' });
 }
 
 /**

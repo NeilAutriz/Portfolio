@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { scrollToElement } from '../../lib/scrollAnimations';
 
 const NAV_LINKS = [
   { name: 'Home', href: '#top' },
@@ -12,12 +11,12 @@ const NAV_LINKS = [
   { name: 'Experience', href: '#experience' },
 ];
 
-// Smooth scroll function that works with both native and Locomotive Scroll
-const handleScrollTo = (elementId: string) => {
-  // If it's a hash link, get the element ID without the #
-  const targetId = elementId.replace('#', '');
+// Simple scroll function - completely standalone, no dependencies
+function scrollToSection(sectionId: string) {
+  const targetId = sectionId.replace('#', '');
+  const navbarHeight = 80;
   
-  // Close any mobile menu if open
+  // Close mobile menu if open
   const mobileNav = document.getElementById('mobile-nav');
   if (mobileNav && !mobileNav.classList.contains('hidden')) {
     mobileNav.classList.add('hidden');
@@ -25,128 +24,32 @@ const handleScrollTo = (elementId: string) => {
     mobileNav.classList.add('translate-y-2');
   }
   
-  // Update URL in browser without triggering a jump
-  if (history && history.pushState) {
-    if (targetId === 'top') {
-      history.pushState(null, '', window.location.pathname);
-    } else {
-      history.pushState(null, '', `#${targetId}`);
-    }
-  }
-  
-  // Direct instant scrolling for better user experience
   if (targetId === 'top') {
-    // Scroll to top immediately
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    
-    // Then try locomotive scroll for any effects
-    if (typeof window !== 'undefined' && (window as any).locomotiveScroll) {
-      try {
-        (window as any).locomotiveScroll.scrollTo(0, {
-          duration: 50,
-          disableLerp: true
-        });
-      } catch (error) {
-        console.error('Error scrolling to top with Locomotive Scroll:', error);
-      }
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
-    // Scroll to other elements immediately
-    scrollToElement(targetId);
+    const element = document.getElementById(targetId);
+    if (element) {
+      const elementRect = element.getBoundingClientRect();
+      const absoluteTop = elementRect.top + window.pageYOffset;
+      const scrollPosition = absoluteTop - navbarHeight;
+      window.scrollTo({ top: scrollPosition, behavior: 'smooth' });
+    }
   }
-};
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   
-  // Handle scroll event
+  // Handle scroll event for navbar background
   useEffect(() => {
     const handleScroll = () => {
-      // Detect scroll position from either native scroll or locomotive scroll
-      const scrollY = window.scrollY || (document.querySelector('[data-scroll-container]')?.scrollTop || 0);
-      setScrolled(scrollY > 10);
+      setScrolled(window.scrollY > 10);
     };
 
-    // Listen to both native scroll and locomotive scroll events
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     
-    // For Locomotive Scroll compatibility
-    const initLocomotiveScrollListener = async () => {
-      try {
-        // Wait for locomotive scroll to initialize
-        setTimeout(() => {
-          const scrollContainer = document.querySelector('[data-scroll-container]');
-          if (scrollContainer) {
-            scrollContainer.addEventListener('scroll', handleScroll);
-          }
-        }, 500);
-      } catch (error) {
-        console.error('Error setting up locomotive scroll listener:', error);
-      }
-    };
-    
-    initLocomotiveScrollListener();
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      const scrollContainer = document.querySelector('[data-scroll-container]');
-      if (scrollContainer) {
-        scrollContainer.removeEventListener('scroll', handleScroll);
-      }
-    };
-  }, []);
-
-  // Handle hash change in URL (for browser back/forward navigation)
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash) {
-        // Remove the # and scroll to the element
-        const elementId = hash.substring(1);
-        
-        // DIRECT IMMEDIATE SCROLL - no delays
-        const element = document.getElementById(elementId);
-        if (element) {
-          // Scroll immediately with native scrolling
-          const targetPos = element.getBoundingClientRect().top + window.pageYOffset - 70;
-          window.scrollTo({ top: targetPos, behavior: 'auto' });
-          
-          // Then use our scrollToElement function for any additional positioning
-          scrollToElement(elementId);
-        }
-      } else {
-        // No hash, scroll to top immediately
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        
-        // Then try locomotive scroll if available
-        if (typeof window !== 'undefined' && (window as any).locomotiveScroll) {
-          try {
-            (window as any).locomotiveScroll.scrollTo(0, {
-              duration: 50,
-              disableLerp: true
-            });
-          } catch (error) {
-            console.error('Error scrolling to top with Locomotive Scroll:', error);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-    };
-
-    // Listen for hashchange events (browser back/forward)
-    window.addEventListener('hashchange', handleHashChange);
-    
-    // Check hash on initial load
-    if (window.location.hash) {
-      // Small delay to ensure the page is fully loaded
-      setTimeout(handleHashChange, 100);
-    }
-
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
@@ -160,7 +63,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 lg:px-8">
           <button 
-            onClick={() => handleScrollTo('#top')}
+            onClick={() => scrollToSection('#top')}
             className="flex items-center group"
           >
             <div className="relative">
@@ -178,11 +81,9 @@ export default function Navbar() {
                 <li key={link.name}>
                   {link.href.startsWith('#') ? (
                     <button
-                      onClick={() => handleScrollTo(link.href)}
+                      onClick={() => scrollToSection(link.href)}
                       className={`relative text-base font-medium transition-all duration-300 px-4 py-2 rounded-lg hover:bg-white/10 text-white hover:text-blue-300`}
-                      style={{ 
-                        animationDelay: `${index * 0.1}s`,
-                      }}
+                      style={{ animationDelay: `${index * 0.1}s` }}
                     >
                       {link.name}
                       <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
@@ -191,9 +92,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       className={`relative text-base font-medium transition-all duration-300 px-4 py-2 rounded-lg hover:bg-white/10 text-white hover:text-blue-300`}
-                      style={{ 
-                        animationDelay: `${index * 0.1}s`,
-                      }}
+                      style={{ animationDelay: `${index * 0.1}s` }}
                     >
                       {link.name}
                       <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
@@ -204,7 +103,7 @@ export default function Navbar() {
             </ul>
             
             <button 
-              onClick={() => handleScrollTo('#contact')}
+              onClick={() => scrollToSection('#contact')}
               className="ml-8 px-6 py-2.5 rounded-full font-medium text-base transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center gap-2 bg-white/15 backdrop-blur text-white border border-white/20 hover:bg-white/25"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -240,17 +139,9 @@ export default function Navbar() {
               <div key={link.name} className="border-b border-white/10 last:border-b-0">
                 {link.href.startsWith('#') ? (
                   <button
-                    onClick={() => {
-                      handleScrollTo(link.href);
-                      const mobileNav = document.getElementById('mobile-nav');
-                      mobileNav?.classList.add('hidden');
-                      mobileNav?.classList.add('opacity-0');
-                      mobileNav?.classList.add('translate-y-2');
-                    }}
+                    onClick={() => scrollToSection(link.href)}
                     className="block w-full text-left px-4 py-4 rounded-lg font-medium text-lg transition-all duration-300 text-white hover:text-blue-300 hover:bg-white/10"
-                    style={{ 
-                      animationDelay: `${index * 0.1}s`,
-                    }}
+                    style={{ animationDelay: `${index * 0.1}s` }}
                   >
                     {link.name}
                   </button>
@@ -258,9 +149,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     className="block px-4 py-4 rounded-lg font-medium text-lg transition-all duration-300 text-white hover:text-blue-300 hover:bg-white/10"
-                    style={{ 
-                      animationDelay: `${index * 0.1}s`,
-                    }}
+                    style={{ animationDelay: `${index * 0.1}s` }}
                     onClick={() => {
                       const mobileNav = document.getElementById('mobile-nav');
                       mobileNav?.classList.add('hidden');
@@ -275,13 +164,7 @@ export default function Navbar() {
             ))}
             <div className="pt-2">
               <button 
-                onClick={() => {
-                  handleScrollTo('#contact');
-                  const mobileNav = document.getElementById('mobile-nav');
-                  mobileNav?.classList.add('hidden');
-                  mobileNav?.classList.add('opacity-0');
-                  mobileNav?.classList.add('translate-y-2');
-                }}
+                onClick={() => scrollToSection('#contact')}
                 className="w-full text-center px-4 py-4 mt-2 rounded-lg font-medium text-lg transition-all duration-300 flex items-center justify-center gap-2 bg-white/15 backdrop-blur text-white border border-white/20 hover:bg-white/25"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
