@@ -77,7 +77,7 @@ public/              images, résumé, icons
 ## Deployment
 
 - **Vercel**: project `portfolio`, served at [mnautriz.vercel.app](https://mnautriz.vercel.app). Deploy with `vercel --prod`, or push to the connected Git branch.
-- **Railway**: the default Node builder detects Next.js and runs `npm run build` then `npm start`. Deploy with `railway up`.
+- **Railway**: project `portfolio`, served at [portfolio-production-1e2180f2.up.railway.app](https://portfolio-production-1e2180f2.up.railway.app). The default Node builder detects Next.js and runs `npm run build` then `npm start`. Deploy with `railway up`.
 
 Set `ANTHROPIC_API_KEY` in either platform to switch the chatbot to Claude. Without it, the built-in answers are used.
 
